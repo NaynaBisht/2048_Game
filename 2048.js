@@ -9,10 +9,10 @@ window.onload = function(){
 function setGame(){
 
     board = [
-        [2,0,0,0],
-        [0,4,0,0],
-        [0,0,8,0],
-        [0,32,0,0]
+        [0,0,0,0],
+        [0,0,0,0],
+        [0,0,0,0],
+        [0,0,0,0]
     ]
     
     // board = [
@@ -35,6 +35,41 @@ function setGame(){
             document.getElementById("board").append(tile)
         }
     }
+    setTwo()
+    setTwo()
+}
+
+function hasEmptyTile(){
+    for(let r=0; r<rows; r++){
+        for(let c=0; c<columns; c++){
+            if(board[r][c]==0){
+                return true;
+            }
+        }
+    }
+}
+
+function setTwo(){
+
+    if(!hasEmptyTile()){
+        return;
+
+    }
+
+    let found = false;
+    while(!found){
+        // get random r,c value
+        let r = Math.floor(Math.random()*rows) // 0-1 *4 => 0,3
+        let c = Math.floor(Math.random()*columns)
+
+        if(board[r][c] ==0){
+            board[r][c] = 2
+            let tile = document.getElementById(r.toString() +"-"+ c.toString())
+            tile.innerText = "2"
+            tile.classList.add("x2")
+            found = true
+        }
+    }
 }
 
 function updateTile(tile, num){
@@ -55,13 +90,18 @@ function updateTile(tile, num){
 document.addEventListener("keyup", (e) =>{
     if(e.code=="ArrowLeft"){
         slideLeft();
+        setTwo()
     }else if(e.code=="ArrowRight"){
         slideRight();
+        setTwo()
     }else if(e.code=="ArrowUp"){
         slideUp()
+        setTwo()
     }else if(e.code=="ArrowDown"){
         slideDown()
+        setTwo()
     }
+    document.getElementById("score").innerText = score
 })
 
 function filterZero(row){
@@ -132,7 +172,7 @@ function slideRight(){
 
 function slideUp(){
     for(let c=0; c<columns; c++){
-        let row = [board[0][c], board[1][c], board[2][c] ]
+        let row = [board[0][c], board[1][c], board[2][c], board[3][c] ]
         row = slide(row);
 
         // board[0][c] = row[0]
@@ -156,7 +196,7 @@ function slideUp(){
 
 function slideDown(){
     for(let c=0; c<columns; c++){
-        let row = [board[0][c], board[1][c], board[2][c] ]
+        let row = [board[0][c], board[1][c], board[2][c], board[3][c] ]
         
         row.reverse()
 
